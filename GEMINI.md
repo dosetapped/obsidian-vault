@@ -1,9 +1,8 @@
 # GEMINI.md — Agent Entry Pointer
 
-Before reading or modifying any Roblox Studio instances or vault files for **Flip My PC!**:
+Before reading or editing any Studio scripts, UI, or Workspace models in **Flip My PC!**:
 
-1. Read [[AGENTS|AGENTS.md]] for strict domain ownership, Team Create script-lock discipline, and `--!strict` Luau rules.
-2. Read [[01-Architecture/CONTRACTS|01-Architecture/CONTRACTS.md]] (and `ReplicatedStorage.Shared.Contracts`) before touching any Remote, part type, rig field, or listing field.
-3. Check [[01-Architecture/ARCHITECTURE|01-Architecture/ARCHITECTURE.md]] and [[TASKS|TASKS.md]] for your assigned `[CORE]`, `[UI]`, or `[GAMEPLAY]` ticket boundaries.
-
-Do **not** edit scripts outside your assigned domain, do **not** invent uncontracted Remotes or fields, and do **not** run Studio playtests (`start_stop_play`) without `[CORE]` coordination.
+1. Read [[README|README.md]] and [[FABLE_HANDOFF|FABLE_HANDOFF.md]].
+2. Read [[AGENTS|AGENTS.md]] for `--!strict` Luau rules and the `Visuals/` vs. `Anchors/` separation rule.
+3. Read [[01-Architecture/CONTRACTS|01-Architecture/CONTRACTS.md]] and [[01-Architecture/WORLD_ANCHORS|01-Architecture/WORLD_ANCHORS.md]] before modifying remotes, UI controllers, or map builds.
+4. Check [[TASKS|TASKS.md]] for open tickets.

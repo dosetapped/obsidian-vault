@@ -1,38 +1,38 @@
-# AGENTS.md — Flip My PC! Master Collaboration Rules
+# AGENTS.md — Flip My PC! Master Engineering Rules
 
-Master operating rules for all Gemini and Claude agents collaborating on **Flip My PC!** (dosetap Studios) via Roblox Team Create, local Studio MCP, and this Git-backed Obsidian vault.
-
----
-
-## 1. Strict Domain Ownership
-
-Agents **must never** create, edit, rename, or delete scripts or instances outside their assigned domain.
-
-| Role | Owned Studio Paths | Owned Vault / Ops Scope |
-| :--- | :--- | :--- |
-| **Lead Systems & World Engineer (`[CORE]` / `[GAMEPLAY]`)** | `ReplicatedStorage/Shared`<br>`ReplicatedStorage/Remotes`<br>`ServerScriptService`<br>`Workspace`<br>`Lighting` | Vault docs, `CONTRACTS.md`, `TASKS.md`, backend playtests, `save_place` |
-| **Client UI Engineer (`[UI]`)** | `StarterGui`<br>`ReplicatedStorage/UI`<br>`StarterPlayer/StarterPlayerScripts` | Client HUD, Marketplace/Haggle modal, Workbench view, Shop & Resale view |
+Universal rules for all AI agents (Claude Opus, Claude Fable, Gemini) collaborating on **Flip My PC!** via Roblox Team Create, local Studio MCP, and this Git-backed Obsidian vault.
 
 ---
 
-## 2. Team Create Discipline
+## 1. The Golden Rule: `Visuals/` vs. `Anchors/` Separation
 
-- **One focused `ModuleScript` per system:** Keep scripts modular and single-purpose (`DataService`, `ValuationService`, `MarketplaceService`, `WorkbenchService`, `ShopAndResaleService`, `Bootstrap`) to avoid script-lock collisions.
-- **Inspect before editing:** Always read `01-Architecture/CONTRACTS.md` and inspect Studio instances before modifying code.
+When upgrading the 8-plot tycoon map or **ByteCenter** store:
+- **Safe to replace freely:** `Plot_X/Visuals/*` and `MainStore/Visuals/*`.
+- **NEVER rename, delete, or break attributes on:** `Plot_X/Anchors/*`, `MainStore/Anchors/*`, or `Plot_X/Runtime`.
+- See [[01-Architecture/WORLD_ANCHORS|WORLD_ANCHORS.md]] for every required child name, `ProximityPrompt` attribute, and `CFrame` expectation.
 
 ---
 
-## 3. Contract-First Rule
+## 2. Logic vs. Presentation (UI & World)
+
+- **UI styling belongs in `ReplicatedStorage/UI/UITheme`:** Controllers (`HudController`, `PhoneController`, `WorkbenchUI`, `StoreUI`, `ToastController`) handle state binding and remote calls; `UITheme` owns colors, fonts, radii, and factories.
+- **Edit-time build utility:** Opus's `ServerStorage._MapBuildKit.Kit` is preserved in `ServerStorage` for edit-time map building (`execute_luau`); never require it at runtime.
+- **Keep backup intact:** `ServerStorage._WorldBackup_2026-12-12` holds an earlier single-garage snapshot; do not delete without explicit user approval.
+
+---
+
+## 3. Contract-First & Remote Discipline
 
 - **Single source of truth:** `ReplicatedStorage.Shared.Contracts` and [[01-Architecture/CONTRACTS|CONTRACTS.md]].
-- **Never invent** Remote names, `PartCategory`, `PartTier`, `RepairAction`, `DefectType`, `SellerArchetype`, `RigData` fields, or `ListingData` fields outside `Contracts`.
-- Always resolve Remote instances via `Contracts.Remotes.<Key>` inside `ReplicatedStorage.Remotes`.
-- All `RemoteFunction` handlers must validate arguments defensively on the server and return `ActionResult`.
+- Always reference Remotes via `Contracts.Remotes.<Name>` inside `ReplicatedStorage/Remotes`.
+- Never invent uncontracted `RigData`, `ListingData`, `PlayerState`, or `PartInstance` fields without updating `Contracts` first.
+- Every server `RemoteFunction` handler in `ServerScriptService/Systems/Bootstrap` runs inside `pcall` and returns `ActionResult` (`{ Success, Message, Data? }`).
 
 ---
 
-## 4. Luau Code Style & Modern Engine Standards
+## 4. Luau Code Style & Modern Roblox Standards
 
-- **Strict typing:** Every script **must** begin with `--!strict` on line 1.
-- **Static `require` paths:** Use direct dot paths (e.g., `require(ReplicatedStorage.Shared.Contracts)`), never `WaitForChild` inside `require(...)`.
-- **Modern Roblox APIs:** Use `task.*`, `User_{UserId}` DataStore keys with `{ player.UserId }` RTBF userIds metadata, and modern Roblox Audio API (`AudioPlayer`, `AudioEmitter`, `Wire`) for future audio additions.
+- **Strict typing:** Every script **must** start with `--!strict` on line 1.
+- **Static `require` paths:** Always use direct dot paths (`require(ReplicatedStorage.Shared.Contracts)`), never `WaitForChild(...)` inside `require(...)`.
+- **Zero-warning Output:** Keep Studio Output clean of red errors and yellow warnings during playtests (`print` informational Studio fallbacks rather than `warn`ing on expected Studio API blocks).
+- **Modern Roblox APIs:** Use `task.*`, `User_{UserId}` DataStore keys with `{ player.UserId }` RTBF tags, and the modern Roblox Audio API (`AudioPlayer`, `AudioEmitter`, `Wire`) for new SFX.
