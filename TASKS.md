@@ -11,7 +11,12 @@
   - [x] `DeliveryService` (tiny cardboard `DeliveryBox` at `DeliveryDropZone`, owner-only pickup -> `CarryBox` tool -> unpack onto `Workbench/RigAnchor`).
   - [x] `WorkbenchService` & `ValuationService` (per-plot 3D `ActiveRigModel` renderer, diagnostic scan, 4 repair actions, part swap, RGB install, 40%–180% ROI valuation).
   - [x] `StoreAndResaleService` & `Bootstrap` (ByteCenter shopping, `ListRigForSale`, timed `BuyerOffer` loop, `Accept`/`Counter`/`Decline`, Reputation & Level progression).
-- [x] **Fable-Ready Basic UI (`ReplicatedStorage/UI` & `ClientBootstrap`):** `UITheme`, `HudController`, `ToastController`, `PhoneController`, `WorkbenchUI`, `StoreUI`.
+- [x] **Native iOS Smartphone UI/UX Rebuild (`ReplicatedStorage/UI` & `ClientBootstrap`):**
+  - [x] `UI-01` `[UI]` Rebuilt `PhoneController`, `PhoneTheme`, `PhoneIcons` (`CanvasGroup`-masked squircle icons & adaptive Light/Dark StatusBar), `RigThumbnail` (studio-lit 3D `ViewportFrame`s), `PhoneChatStore`, `PhoneSettingsStore`.
+  - [x] `UI-01a` `[UI]` **Bloxbook Marketplace (`PhoneAppMarketplace`):** Light Mode feed, working search & `Desktop`/`Laptop`/price filters, 2-col 3D thumbnail grid, rotating 3D Detail View, `Message` -> haggle thread, `Buy Now`, and `Selling` tab + `ListRigForSale` sheet.
+  - [x] `UI-01b` `[UI]` **Messages (`PhoneAppMessages`):** iMessage-style inbox (`All`/`Buying`/`Selling`), persistent chat transcripts, `-10%`/`-20%`/`-30%` + custom offer composer (`NegotiateOffer`), and inline buyer offer Accept/Counter/Decline (`RespondToBuyerOffer`).
+  - [x] `UI-01c` `[UI]` **Maps (`PhoneAppMaps`):** Live dynamic 2D Apple Maps canvas tracking player dot, 8 plots, ByteCenter, and waiting delivery box pin, plus Quick Travel `Go` buttons.
+  - [x] `UI-01d` `[UI]` **Settings (`PhoneAppSettings`):** iOS grouped Light Mode controls for Master/Music/SFX audio, Low Graphics (No Shadows), and Compact Phone Size.
 - [x] **End-to-End Playtest Verification & Team Create Save.**
 
 ---
@@ -23,8 +28,7 @@
 - [ ] `MAP-02` `[MAP]` Replace `Workspace/MainStore/Visuals` with full **ByteCenter** Micro Center-style store interior & exterior (marquee, display cases, GPU cages, checkout lanes, parking lot trees/lights).
 - [ ] `MAP-03` `[MAP]` Upgrade `WorkbenchService.RenderRig` 3D PC & Laptop models (detailed fans, glass side panel hinge, braided cables, heatpipes) and `DeliveryService` cardboard box art.
 
-### `[UI]` Polished Visual Overhaul & Audio
-- [ ] `UI-01` `[UI]` Overhaul `UITheme` & `PhoneController` into a sleek rounded smartphone shell with icons, seller avatars, animated tab transitions, and Bloxbook styling.
+### `[UI]` Remaining Polish & Audio
 - [ ] `UI-02` `[UI]` Polish `WorkbenchUI` (radial/tactile repair progress bars, tier color badges, clear part-slot visual diagram) and `StoreUI` (ByteCenter branding, hardware cards, tool level pips).
 - [ ] `UI-03` `[UI]` Add crisp UI + 3D spatial SFX via Roblox Audio API (`AudioPlayer`, `AudioEmitter`, `Wire`) for phone notifications, box pickups, screwdriver/air-blast repairs, POST beeps, and cash register sales.
 

@@ -15,8 +15,10 @@ Welcome to **Flip My PC!** (*dosetap Studios*), **Claude Fable**. Everything in 
 - **Locked Shared Contracts & Catalog** (`ReplicatedStorage/Shared/Contracts`, `ReplicatedStorage/Shared/PartCatalog` with **37 parody parts** across 5 tiers `Junk -> Mythic` + **4 upgradeable tools**, and **16 Remotes** in `ReplicatedStorage/Remotes`).
 - **7 Modular `--!strict` Server Systems (`ServerScriptService/Systems`):**
   - `PlotService`, `DataService`, `DeliveryService`, `MarketplaceService`, `WorkbenchService`, `ValuationService`, `StoreAndResaleService`, wired via `Bootstrap`.
-- **Decoupled Basic Client UI (`ReplicatedStorage/UI` + `StarterPlayerScripts/ClientBootstrap`):**
-  - `UITheme`, `ToastController`, `HudController`, `PhoneController`, `WorkbenchUI`, `StoreUI`, `ClientBootstrap`.
+- **Native iOS Smartphone & Client UI (`ReplicatedStorage/UI` + `StarterPlayerScripts/ClientBootstrap`):**
+  - `PhoneTheme`, `RigThumbnail` (studio-lit 3D `ViewportFrame`s), `PhoneIcons` (`CanvasGroup`-masked squircle icons & adaptive Light/Dark StatusBar), `PhoneSettingsStore`, `PhoneChatStore`.
+  - 4 focused apps (zero duplicates, zero filler): `PhoneAppMarketplace`, `PhoneAppMessages`, `PhoneAppMaps` (live 2D dynamic map + Quick Travel), `PhoneAppSettings`.
+  - `PhoneController` (Flipper Wallet widget + 3-app dock), `HudController`, `ToastController`, `WorkbenchUI`, `StoreUI`, `UITheme`, `ClientBootstrap`.
 
 ---
 
@@ -49,10 +51,12 @@ See [[01-Architecture/WORLD_ANCHORS|WORLD_ANCHORS.md]] for the full node list.
 ## 4. Exact UI Polish Guide for Fable
 
 All client UI lives in `ReplicatedStorage/UI/*` and `StarterPlayerScripts/ClientBootstrap`:
-- **Drop-in Theme Overhaul:** `UITheme.luau` centralizes colors, fonts, corners, strokes, and padding.
-- **UI Controllers (`PhoneController`, `WorkbenchUI`, `StoreUI`, `HudController`, `ToastController`):**
-  - All remote wiring and error handling lives in `ClientBootstrap` and callback tables (`PhoneCallbacks`, `WorkbenchCallbacks`, `StoreCallbacks`).
-  - You can freely upgrade layouts, add `UIGradient`s, icons, sound effects (via Roblox Audio API), tween animations, Bloxbook seller avatars, and phone frames **without touching any server script or remote signature**.
+- **Smartphone (`PhoneController` + `PhoneTheme` + `PhoneApp*`) is already rebuilt in native iOS Light Mode:**
+  - `PhoneIcons.AssetIdOverrides` lets you hot-swap any `rbxassetid://` PNG icons in one line; otherwise icons render cleanly inside `CanvasGroup` squircles (`0.22`).
+  - `RigThumbnail` renders live 3D `ViewportFrame`s for Marketplace cards, Listing Detail, and Selling rows.
+  - `PhoneAppMaps` dynamically reads `Workspace/Plots` and `Workspace/MainStore` bounding boxes—as you upgrade the 3D map, the live 2D map updates automatically!
+- **Remaining UI ready for your polish (`WorkbenchUI`, `StoreUI`, `HudController`):**
+  - `WorkbenchUI` and `StoreUI` still use `UITheme.luau` dark panels; you can restyle them to match your visual polish without touching any server script or remote signature.
 
 ---
 
