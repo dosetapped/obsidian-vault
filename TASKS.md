@@ -3,7 +3,7 @@
 ## Completed Tonight (Playtest-Verified, Zero Errors)
 - [x] **Studio Audit & Cleanup:** Preserved Opus's `ServerStorage._MapBuildKit.Kit` & `_WorldBackup_2026-12-12`; unified all systems cleanly.
 - [x] **8-Slot Tycoon Map Blockout (`Workspace`):** Built central street/plaza, `LobbySpawn`, `Plot_1..8` (`Visuals/`, `Anchors/`, `Runtime/`), and `MainStore` (**ByteCenter**) with 4 interactive aisles.
-- [x] **Locked Contracts & Catalog:** `Contracts.luau` + `PartCatalog.luau` (37 parody parts across 5 tiers + 4 upgradeable tools) + 16 Remotes in `ReplicatedStorage/Remotes`.
+- [x] **Locked Contracts & Catalog:** `Contracts.luau` + `PartCatalog.luau` (37 parody parts across 5 tiers + 4 upgradeable tools) + 17 Remotes in `ReplicatedStorage/Remotes`.
 - [x] **Full Core Gameplay Loop (`ServerScriptService/Systems`):**
   - [x] `PlotService` (auto-assign `Plot_1..8`, `OwnerSign`, spawn/respawn teleport, disconnect cleanup).
   - [x] `DataService` (`$300` starter cash, `User_{UserId}` DataStore + clean Studio in-memory fallback).
@@ -17,6 +17,11 @@
   - [x] `UI-01b` `[UI]` **Smartphone (`PhoneController`, `PhoneTheme`, `PhoneIcons`, `PhoneApp*`):** Switched `PhoneScreen` to `CanvasGroup` (`20px` `UICorner`) with isolated `WallpaperFrame` / `BgFill` gradients (zero corner clipping, crisp pure-white icons), outer `PhoneCloseButton` (`X`), `0.6x28` Home Indicator bar, top-left `< Home` / `< Back` navigation across all 4 apps (`Marketplace`, `Messages`, `Maps` updated for ring-road hub, `Settings`), and `28px` bottom safe area.
   - [x] `UI-02` `[UI]` Overhauled `WorkbenchUI` (striped top header + Condition bar + Profit tracker + `X` exit, Left Rigs & Defects rail, Right Repair Steps checklist w/ animated diagnostic scan + 7-slot tier-gradient Parts Swapper + Sell CTA), `StoreUI` (`BYTECENTER` striped catalog modal, ordered tabs, live cash pill, 2-col tier-gradient cards w/ owned counts & tool pips), and `ToastController` (outlined banners + Mythic Jackpot banner).
 - [x] **End-to-End Playtest Verification & Team Create Save (v36).**
+- [x] **Game-Wide SFX, UI Haptics & Music Audio System (`UI-03`, Studio v47):**
+  - [x] `SoundService.Master` (`1.0`) + child `SoundGroup`s (`UI=0.85`, `SFX=0.85`, `Music=0.70`, `Ambience=0.56`) wired live to Phone Settings (`Master Volume`, `Music`, `Sound Effects`) via `PhoneSettingsStore`.
+  - [x] `ReplicatedStorage/Shared/SoundRegistry` with 48 role keys across 37 verified public `rbxassetid://` IDs (37/37 preloaded with `TimeLength > 0`, 0 failures).
+  - [x] `ReplicatedStorage/UI/AudioController` (`Init`, `PlayUI`, `Play3D`, `AutoBindUI` across `PlayerGui`, per-key cooldowns, 4-voice concurrency cap, pitch jitter, `MaxDuration` fades, `LayerKey` layering, temp 3D parts under `Workspace.CurrentCamera.TempClientAudio` cleaned on `.Ended`, looping `Music_Background`).
+  - [x] `ServerScriptService/Systems/AudioService` (`PlayForPlayer`, `PlayInWorld`) over `ReplicatedStorage/Remotes/PlaySoundEvent` wired across `DeliveryService`, `MarketplaceService`, `WorkbenchService`, `StoreAndResaleService`, `DataService`, and `ClientBootstrap`.
 
 ---
 
@@ -28,7 +33,7 @@
 - [ ] `MAP-03` `[MAP]` Upgrade `WorkbenchService.RenderRig` 3D PC & Laptop models (detailed fans, glass side panel hinge, braided cables, heatpipes) and `DeliveryService` cardboard box art.
 
 ### `[UI]` Audio Integration
-- [ ] `UI-03` `[UI]` Upload sound files and populate `ReplicatedStorage/Shared/SoundRegistry` asset IDs to activate UI/Workbench/Store/Ambient Audio API playback (`UITheme.PlayUiSound` is already wired).
+- [x] `UI-03` `[UI]` Implemented full game-wide SFX, UI haptics, spatial delivery/repair audio, and background music via `SoundRegistry` (48 roles / 37 verified IDs), `SoundService.Master/{UI,SFX,Music,Ambience}`, `AudioController`, `AudioService`, and `PlaySoundEvent` (Studio v47). Follow-up: optionally upload custom overrides from [[02-Systems/Audio-Upload-Checklist|Audio Upload Checklist]] to the **dosetap Studios** group.
 
 ### `[GAMEPLAY-DEPTH]` Deeper Mechanics & Progression
 - [ ] `GP-01` `[GAMEPLAY-DEPTH]` Add tactile Workbench minigames (4-screw click removal, drag air-duster over dust decals, CPU thermal paste dot).

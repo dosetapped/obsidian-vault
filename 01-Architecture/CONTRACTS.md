@@ -4,7 +4,7 @@ Canonical reference matching `ReplicatedStorage.Shared.Contracts` and `Replicate
 
 ---
 
-## 1. Remotes (`ReplicatedStorage/Remotes` — 16 Total)
+## 1. Remotes (`ReplicatedStorage/Remotes` — 17 Total)
 
 All Remote names are exported on `Contracts.Remotes`.
 
@@ -25,12 +25,13 @@ All Remote names are exported on `Contracts.Remotes`.
 | `ListRigForSale` | `(rigId: string?, askingPrice: number?)` | `Data: ActiveSale` |
 | `RespondToBuyerOffer` | `(saleId: string, decision: "Accept" \| "Decline" \| "Counter", counterPrice: number?)` | `Data: { SoldPrice: number, Profit: number, RepGained: number }?` |
 
-### `RemoteEvent`s (3)
+### `RemoteEvent`s (4)
 | Name | Direction | Payload |
 | :--- | :--- | :--- |
 | `PlayerStateUpdated` | Server -> Client | `PlayerState` |
 | `BuyerOfferReceived` | Server -> Client | `{ SaleId: string, RigId: string, RigName: string, Offer: BuyerOffer }` |
 | `NotificationEvent` | Server -> Client | `{ Type: "Info" \| "Success" \| "Warning" \| "Error" \| "Jackpot", Title: string, Message: string }` |
+| `PlaySoundEvent` | Server -> Client | `SoundEventPayload` (`{ Key: string, Position: Vector3?, Range: number?, Overrides: { Volume: number?, Pitch: number? }? }`) |
 
 ---
 
@@ -53,6 +54,7 @@ export type StoreCategory = "GPU" | "CoreParts" | "StoragePSU" | "ToolsRGB" | "A
 - `ActiveSale`: `{ SaleId, RigId, RigName, AskingPrice, EstimatedValue, PendingOffer }`
 - `PlayerState`: `{ Cash, Reputation, Level, FlipsCompleted, TotalProfit, PlotIndex?, PendingDeliveries?, OwnedRigs, ActiveWorkbenchRigId?, SpareParts, OwnedTools, ActiveSales }`
 - `ActionResult`: `{ Success, Message, Data? }`
+- `SoundEventPayload`: `{ Key, Position?, Range?, Overrides?: { Volume?, Pitch? } }`
 
 ---
 
