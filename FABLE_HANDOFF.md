@@ -42,8 +42,13 @@ See [[01-Architecture/WORLD_ANCHORS|WORLD_ANCHORS.md]] for the full node list.
 - **Upgrading `ByteCenter` (`Workspace/MainStore`):**
   - Replace `MainStore/Visuals/` with Micro Center-inspired retail art: glass storefront & automatic sliding-door look, bright retail signage, locked GPU display cages, motherboard/CPU wall racks, illuminated `Tools & RGB` tech bar, checkout registers, and parking lot landscaping.
   - Keep `MainStore/Anchors/{GPU_Aisle, CPU_RAM_Aisle, Storage_PSU_Aisle, Tools_RGB_Counter}` and their `ProximityPrompt` attributes (`InteractionType = "Store"`, `StoreCategory`) aligned to each section.
-- **Upgrading 3D Rigs & Delivery Boxes:**
-  - `WorkbenchService.RenderRig` builds `ActiveRigModel` procedurally on `RigAnchor` and `DeliveryService.createGroundBox` builds `DeliveryBox_*` on `DeliveryDropZone`. Both are clean single functions ready for higher-detail meshes/fans/heatpipes/cables.
+- **Upgrading 3D Rigs & Delivery Boxes (`HardwareModelRegistry` Drop-In Pipeline):**
+  - `ReplicatedStorage/Shared/HardwareModelRegistry` centralizes 3D mesh resolution and uniform slot fitting across `WorkbenchService.RenderRig`, `DeliveryService` (both ground `DeliveryBox_*` and carried `CarryBox` tool), and `ReplicatedStorage/UI/RigThumbnail` (Phone Marketplace Browse/Detail/Selling 3D `ViewportFrame`s).
+  - **How to add or swap any 3D Blender `.glb` model (zero script edits needed):**
+    1. In Roblox Studio, run **File -> Import 3D** on any `.glb` (e.g., from `/Users/mikea/Desktop/flipapc/assets/models/`) so `MeshPart` + baked `SurfaceAppearance` PBR maps import intact.
+    2. Move the imported `Model` directly into **`ReplicatedStorage/Assets/HardwareModels`** keeping its filename (e.g., `DOSETAP_RTX90X_GPU`, `GPU_Budget_DualFan`, `PC_Case_MidTower`, `Motherboard_Gaming_ATX`, `Delivery_Cardboard_Box`) or a generic fallback name (`GenericGPU`, `GenericCPU`, `GenericRAM`, `GenericStorage`, `GenericPSU`, `GenericMotherboard`, `GenericCooling`, `GenericDesktopCase`, `GenericLaptop`, `GenericDeliveryBox`).
+  - **Resolution order:** Exact `CatalogModelMap[CatalogId]` -> direct template name -> `CategoryDefaults[category]` -> case-insensitive keyword fallback -> clean blockout fallback if no mesh is present yet.
+  - **Automatic Normalization & PBR Safety:** `Bootstrap` calls `HardwareModelRegistry.NormalizeAllTemplates()` on server startup (`Anchored=true`, `CanCollide=false`, `Massless=true`, `PrimaryPart` set). `CloneAndFitToSlot` computes rotated world-axis AABB extents and scales uniformly via `Model:ScaleTo(...)` so nothing clips outside the case. During `RunDiagnostic`, `ApplyDiagnosticState` attaches a red (`FillTransparency=0.72`) or gold jackpot (`0.76`) `Highlight` without ever overwriting `MeshPart.Color` on textured `SurfaceAppearance` meshes.
 
 ---
 

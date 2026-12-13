@@ -22,6 +22,9 @@
   - [x] `ReplicatedStorage/Shared/SoundRegistry` with 48 role keys across 37 verified public `rbxassetid://` IDs (37/37 preloaded with `TimeLength > 0`, 0 failures).
   - [x] `ReplicatedStorage/UI/AudioController` (`Init`, `PlayUI`, `Play3D`, `AutoBindUI` across `PlayerGui`, per-key cooldowns, 4-voice concurrency cap, pitch jitter, `MaxDuration` fades, `LayerKey` layering, temp 3D parts under `Workspace.CurrentCamera.TempClientAudio` cleaned on `.Ended`, looping `Music_Background`).
   - [x] `ServerScriptService/Systems/AudioService` (`PlayForPlayer`, `PlayInWorld`) over `ReplicatedStorage/Remotes/PlaySoundEvent` wired across `DeliveryService`, `MarketplaceService`, `WorkbenchService`, `StoreAndResaleService`, `DataService`, and `ClientBootstrap`.
+- [x] **3D PBR Hardware Model Integration Pipeline (`MAP-03` Core Pipeline):**
+  - [x] Created `ReplicatedStorage/Assets/HardwareModels` folder + `ReplicatedStorage/Shared/HardwareModelRegistry` (`CatalogModelMap` for all 37 parts + 4 tools matching our 30 Blender `.glb` exports, ordered `CategoryDefaults` + keyword fallbacks, `NormalizeAllTemplates`, rotated world-axis AABB `CloneAndFitToSlot`, and PBR-safe `ApplyDiagnosticState` red/gold `Highlight` overlays).
+  - [x] Upgraded `WorkbenchService.RenderRig` (fixed camera-facing `+Z` chassis orientation, wired all desktop slots + laptop chassis to `HardwareModelRegistry` with graceful blockout fallback and PBR-safe diagnostic highlights), `DeliveryService` (ground `DeliveryBox` + welded `CarryBox` tool), `Bootstrap` (startup template normalization), and `RigThumbnail` / `PhoneAppMarketplace` (3D PBR studio-lit `ViewportFrame`s + auto-framed bounding-sphere camera + `CreatePartPreview`).
 
 ---
 
@@ -30,7 +33,7 @@
 ### `[MAP]` High-Craft 3D World & Models
 - [ ] `MAP-01` `[MAP]` Replace `Plot_1/Visuals` greybox garage with detailed cozy garage architecture (brick/wood, pegboard, shelving, garage door, atmospheric lighting) using `_MapBuildKit.Kit`, then propagate across `Plot_1..8`.
 - [ ] `MAP-02` `[MAP]` Replace `Workspace/MainStore/Visuals` with full **ByteCenter** Micro Center-style store interior & exterior (marquee, display cases, GPU cages, checkout lanes, parking lot trees/lights).
-- [ ] `MAP-03` `[MAP]` Upgrade `WorkbenchService.RenderRig` 3D PC & Laptop models (detailed fans, glass side panel hinge, braided cables, heatpipes) and `DeliveryService` cardboard box art.
+- [ ] `MAP-03` `[MAP]` Import the 30 exported Blender `.glb` PBR models (`/assets/models/*.glb`) into `ReplicatedStorage/Assets/HardwareModels` via Studio **Import 3D** (the `HardwareModelRegistry` auto-fit + `WorkbenchService` / `DeliveryService` / `RigThumbnail` pipeline is live and playtest-verified; dropping the `.glb`s in replaces placeholders automatically).
 
 ### `[UI]` Audio Integration
 - [x] `UI-03` `[UI]` Implemented full game-wide SFX, UI haptics, spatial delivery/repair audio, and background music via `SoundRegistry` (48 roles / 37 verified IDs), `SoundService.Master/{UI,SFX,Music,Ambience}`, `AudioController`, `AudioService`, and `PlaySoundEvent` (Studio v47). Follow-up: optionally upload custom overrides from [[02-Systems/Audio-Upload-Checklist|Audio Upload Checklist]] to the **dosetap Studios** group.
