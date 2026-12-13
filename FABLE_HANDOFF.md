@@ -15,17 +15,16 @@ Welcome to **Flip My PC!** (*dosetap Studios*), **Claude Fable**. Everything in 
 - **Locked Shared Contracts & Catalog** (`ReplicatedStorage/Shared/Contracts`, `ReplicatedStorage/Shared/PartCatalog` with **37 parody parts** across 5 tiers `Junk -> Mythic` + **4 upgradeable tools**, and **16 Remotes** in `ReplicatedStorage/Remotes`).
 - **7 Modular `--!strict` Server Systems (`ServerScriptService/Systems`):**
   - `PlotService`, `DataService`, `DeliveryService`, `MarketplaceService`, `WorkbenchService`, `ValuationService`, `StoreAndResaleService`, wired via `Bootstrap`.
-- **Native iOS Smartphone & Client UI (`ReplicatedStorage/UI` + `StarterPlayerScripts/ClientBootstrap`):**
-  - `PhoneTheme`, `RigThumbnail` (studio-lit 3D `ViewportFrame`s), `PhoneIcons` (`CanvasGroup`-masked squircle icons & adaptive Light/Dark StatusBar), `PhoneSettingsStore`, `PhoneChatStore`.
-  - 4 focused apps (zero duplicates, zero filler): `PhoneAppMarketplace`, `PhoneAppMessages`, `PhoneAppMaps` (live 2D dynamic map + Quick Travel), `PhoneAppSettings`.
-  - `PhoneController` (Flipper Wallet widget + 3-app dock), `HudController`, `ToastController`, `WorkbenchUI`, `StoreUI`, `UITheme`, `ClientBootstrap`.
+- **Unified Game-Wide UI/UX Overhaul (`ReplicatedStorage/UI` + `StarterPlayerScripts/ClientBootstrap`):**
+  - `UITheme`, `UIComponents` (`CreateStripedHeader`, `CreateModalWindow`, `CreateGlossButton`, `SetGlossButtonColor`, `CreateCloseButton`, `CreateProgressBar`, `CreateTierCard`, `CreateOutlinedLabel`, vector icons), `HotbarController`, `HudController` (Left-Side Stats Panel), `ToastController`, `WorkbenchUI`, `StoreUI`.
+  - `PhoneTheme`, `RigThumbnail` (studio-lit 3D `ViewportFrame`s), `PhoneIcons` (`CanvasGroup`-masked squircles w/ isolated `BgFill` gradients & adaptive Light/Dark StatusBar), `PhoneSettingsStore`, `PhoneChatStore`, `PhoneController` (`CanvasGroup` `PhoneScreen` with isolated `WallpaperFrame`, outer `PhoneCloseButton`, `0.6x28` Home bar, dynamic Flipper Wallet), and 4 apps (`PhoneAppMarketplace`, `PhoneAppMessages`, `PhoneAppMaps` updated for ring-road hub, `PhoneAppSettings`).
 
 ---
 
 ## 2. Current Playable Core Loop (Verified End-to-End)
 
 1. **Join & Plot Assignment:** Joining auto-claims the first open `Plot_1..8`, updates `Anchors/OwnerSign`, sets `player:SetAttribute("PlotIndex", idx)`, and spawns the player inside their garage facing the Workbench.
-2. **Smartphone (`[Tab]` or bottom-right button):** Open **Bloxbook Marketplace** -> browse 8–10 sketchy PC/laptop listings (~14% chance of a **Hidden Jackpot** `HighEnd`/`Mythic` part inside a cheap dusty rig) -> haggle with NPC sellers (patience bar + archetype replies + ghosting) -> **Buy**.
+2. **Smartphone (`[P]` or Hotbar Slot 1):** Open **Bloxbook Marketplace** -> browse 8–10 sketchy PC/laptop listings (~14% chance of a **Hidden Jackpot** `HighEnd`/`Mythic` part inside a cheap dusty rig) -> haggle with NPC sellers (patience bar + archetype replies + ghosting) -> **Buy**. (`[Tab]` stays bound to Roblox's default leaderboard; pressing `P` while typing in Search/Chat is ignored via `gameProcessedEvent`.)
 3. **Physical Delivery Loop:** Buying spawns a tiny cardboard `DeliveryBox_*` (with gold `Highlight` + `BillboardGui`) at `Plot_X/Anchors/DeliveryDropZone` right outside the player's front door. Only the plot owner can trigger `"Pick Up Package"`, which equips a `CarryBox` `Tool` in their hands.
 4. **Workbench Refurbish:** Interacting with `Plot_X/Anchors/Workbench` while holding `CarryBox` invokes `DeliverBoxToWorkbench`, removes the tool, mounts the rig onto `RigAnchor`, and spawns a live 3D `ActiveRigModel` in `Plot_X/Runtime/`. `WorkbenchUI` tweens the camera to `CameraAnchor` and supports `RunDiagnostic`, `UnscrewPanel`, `BlowDust`, `ApplyThermalPaste`, `ReseatCable`, `SwapPart`, and `InstallRGB`.
 5. **Resale & Buyer Offers:** Listing a rig on the Phone (`My Sales`) clears it from the workbench and triggers timed NPC `BuyerOffer`s every 8–15s (`Accept`, `Counter`, `Decline`), paying out Cash, Reputation, Flips Completed, and Level ups.
@@ -50,13 +49,14 @@ See [[01-Architecture/WORLD_ANCHORS|WORLD_ANCHORS.md]] for the full node list.
 
 ## 4. Exact UI Polish Guide for Fable
 
-All client UI lives in `ReplicatedStorage/UI/*` and `StarterPlayerScripts/ClientBootstrap`:
-- **Smartphone (`PhoneController` + `PhoneTheme` + `PhoneApp*`) is already rebuilt in native iOS Light Mode:**
-  - `PhoneIcons.AssetIdOverrides` lets you hot-swap any `rbxassetid://` PNG icons in one line; otherwise icons render cleanly inside `CanvasGroup` squircles (`0.22`).
-  - `RigThumbnail` renders live 3D `ViewportFrame`s for Marketplace cards, Listing Detail, and Selling rows.
-  - `PhoneAppMaps` dynamically reads `Workspace/Plots` and `Workspace/MainStore` bounding boxes—as you upgrade the 3D map, the live 2D map updates automatically!
-- **Remaining UI ready for your polish (`WorkbenchUI`, `StoreUI`, `HudController`):**
-  - `WorkbenchUI` and `StoreUI` still use `UITheme.luau` dark panels; you can restyle them to match your visual polish without touching any server script or remote signature.
+All client UI lives in `ReplicatedStorage/UI/*` and `StarterPlayerScripts/ClientBootstrap` (saved cleanly in Team Create v36):
+- **Design System (`UITheme` + `UIComponents`):** Cohesive outlined cartoon-clean style (FredokaOne outlined titles, cyan diagonal-striped headers, coral `X` close buttons, dark-slate recessed trays, glossy 3D-lip buttons via `ButtonLabel`, and `Junk -> Mythic` rarity-gradient cards).
+- **HUD & Modular Hotbar (`HudController` + `HotbarController`):** Left-Side Stats Panel (rolling yellow-lime Cash display + floating `+/-$X` popups, `LVL`/XP bar, `Plot #X` badge, clickable alert pill) and bottom-center modular hotbar (`Slot_Phone [P]` + dynamic Gold `Slot_CarryBox [2]`; extend via `HotbarController.RegisterSlot`).
+- **Smartphone (`PhoneController` + `PhoneTheme` + `PhoneApp*`):**
+  - `PhoneScreen` uses a `CanvasGroup` (`20px` `UICorner`) with `WallpaperFrame` separated inside so child UI and 3D `ViewportFrame`s render without corner clipping or gradient tinting.
+  - All 4 apps provide 3 reliable exits (`< Home` / `< Back` top-left button, `0.6x28` Home Indicator bar, and outer `X` close button / `[P]` keybind) with a `28px` bottom safe area.
+  - `PhoneAppMaps` dynamically renders `RingStreet` around `MainStore` + `Plot_1..8` bounding boxes and supports safe Quick Travel teleports.
+- **`WorkbenchUI`, `StoreUI`, & `ToastController`:** Fully overhauled to match `UITheme`/`UIComponents` (animated diagnostic scan bar, 7-slot tier cards, `BYTECENTER` 2-col hardware catalog with tool level pips, and Mythic Jackpot toasts).
 
 ---
 
