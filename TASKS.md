@@ -25,10 +25,10 @@
 - [x] **3D PBR Hardware Model Integration Pipeline (`MAP-03` Core Pipeline):**
   - [x] Created `ReplicatedStorage/Assets/HardwareModels` folder + `ReplicatedStorage/Shared/HardwareModelRegistry` (`CatalogModelMap` for all 37 parts + 4 tools matching our 30 Blender `.glb` exports, ordered `CategoryDefaults` + keyword fallbacks, `NormalizeAllTemplates`, rotated world-axis AABB `CloneAndFitToSlot`, and PBR-safe `ApplyDiagnosticState` red/gold `Highlight` overlays).
   - [x] Upgraded `WorkbenchService.RenderRig` (fixed camera-facing `+Z` chassis orientation, wired all desktop slots + laptop chassis to `HardwareModelRegistry` with graceful blockout fallback and PBR-safe diagnostic highlights), `DeliveryService` (ground `DeliveryBox` + welded `CarryBox` tool), `Bootstrap` (startup template normalization), and `RigThumbnail` / `PhoneAppMarketplace` (3D PBR studio-lit `ViewportFrame`s + auto-framed bounding-sphere camera + `CreatePartPreview`).
-- [x] **60-Second Guided First Flip Onboarding System (`ONB-01`):**
-  - [x] Persistent onboarding state (`OnboardingStep` 1–8, `OnboardingCompleted`, `OnboardingSkipped`) in `Contracts` & `DataService` with returning-player guard (`FlipsCompleted > 0` auto-completed) + 2 new remotes (`ReportOnboardingClientStep`, `SkipOnboarding`, 19 total).
-  - [x] `ServerScriptService/Systems/OnboardingService`: 7-step monotonic progression, `AnalyticsService:LogOnboardingFunnelStepEvent` + `LogCustomEvent("OnboardingSkipped")` wrapped in `pcall`, curated `$65` `"Neighbor's Dusty Starter PC"` (zero dead parts, 1-click dust, friendly no-ghost seller), guaranteed 4–5.5s high-profit first buyer offer (+68%–90%), and `+$50` First Flip Bonus.
-  - [x] `ReplicatedStorage/UI/OnboardingController`: dynamic top-center Objective Pill (`STEP X/7`, progress bar, `Skip` button, smart `ToastController.SetTopOffset` & Workbench non-overlap positioning), non-intrusive pulsing UI spotlights across Hotbar/Phone/Marketplace/Workbench/Messages (`"Recommended First Flip"` starter badge), client-only 3D Waypoint Beam + pulsing `Highlight` + `BillboardGui` markers with respawn & instant Skip/completion cleanup, and Mythic celebration banner.
+- [x] **Show-Don't-Tell 9-Step Upgrade Tutorial & Brand-New Hardware Economy (`ONB-01`):**
+  - [x] Added `PartInstance.IsNew` (`Contracts.NewPartEconomy`: `1.85x` Brand-New Hardware Value + `+5%` Custom Build bonus per Budget+ new part, capped at `+25%`; zero Junk-part downgrade exploit) across `PartCatalog`, `DataService`, `ValuationService`, `WorkbenchService`, `StoreAndResaleService`, and `GamepassService`.
+  - [x] Upgraded `OnboardingService` (9 monotonic steps + Creator Hub funnel logging) & starter `"Neighbor's Dusty Starter PC"` (`$65`) with a dead Junk GPU so Diagnostic Scan visually reveals the problem before guiding players to ByteCenter (`Step 6: BuyNewPart`) and back to Workbench `Parts` (`Step 7: InstallNewPart`).
+  - [x] Upgraded `StoreUI` (`New PC value: +$208+`, `NEW 1.85x` badge, Step 6 auto-focus on GTX 1650), `WorkbenchUI` (`NEW` tab badge, live `+$XXX!` swap value preview, animated `+$XXX NEW PART!` Value Jump burst, gold `1 NEW +5%` header pill), `PhoneAppMarketplace`, `PhoneAppMaps`, and `OnboardingController` (9 visual pips, glowing `NEW = 2x $` badge, 3D floor trails to ByteCenter & back, non-clipping pointers).
 
 ---
 
@@ -37,7 +37,7 @@
 ### `[MAP]` High-Craft 3D World & Models
 - [ ] `MAP-01` `[MAP]` Replace `Plot_1/Visuals` greybox garage with detailed cozy garage architecture (brick/wood, pegboard, shelving, garage door, atmospheric lighting) using `_MapBuildKit.Kit`, then propagate across `Plot_1..8`.
 - [ ] `MAP-02` `[MAP]` Replace `Workspace/MainStore/Visuals` with full **ByteCenter** Micro Center-style store interior & exterior (marquee, display cases, GPU cages, checkout lanes, parking lot trees/lights).
-- [ ] `MAP-03` `[MAP]` Import the 30 exported Blender `.glb` PBR models (`/assets/models/*.glb`) into `ReplicatedStorage/Assets/HardwareModels` via Studio **Import 3D** (the `HardwareModelRegistry` auto-fit + `WorkbenchService` / `DeliveryService` / `RigThumbnail` pipeline is live and playtest-verified; dropping the `.glb`s in replaces placeholders automatically).
+- [x] `MAP-03` `[MAP]` Imported all 14 core PBR `.glb` hardware & tool models from `/blender_exports/` into `ReplicatedStorage/Assets/HardwareModels` (uploaded to `dosetap Studios` via Open Cloud, unlinked/normalized, `GlassPane` transparency + glTF 180° Y `PivotOffset` calibrated) and wired them live across `BenchRig` / `BenchWork` / `WorkbenchService` / `DeliveryService` / `RigThumbnail` (playtest-verified, 0 errors).
 
 ### `[UI]` Audio Integration
 - [x] `UI-03` `[UI]` Implemented full game-wide SFX, UI haptics, spatial delivery/repair audio, and background music via `SoundRegistry` (48 roles / 37 verified IDs), `SoundService.Master/{UI,SFX,Music,Ambience}`, `AudioController`, `AudioService`, and `PlaySoundEvent` (Studio v47). Follow-up: optionally upload custom overrides from [[02-Systems/Audio-Upload-Checklist|Audio Upload Checklist]] to the **dosetap Studios** group.
@@ -45,8 +45,11 @@
 ### `[GAMEPLAY-DEPTH]` Deeper Mechanics & Progression
 - [ ] `GP-01` `[GAMEPLAY-DEPTH]` Add tactile Workbench minigames (4-screw click removal, drag air-duster over dust decals, CPU thermal paste dot).
 - [ ] `GP-02` `[GAMEPLAY-DEPTH]` Add 3D hover/click selection on `ActiveRigModel` parts inside `WorkbenchUI`.
-- [ ] `GP-03` `[GAMEPLAY-DEPTH]` Add daily market demand multipliers (e.g. `+20% GPU Demand`) and ByteCenter flash deals.
-- [ ] `GP-04` `[GAMEPLAY-DEPTH]` Add garage decor/tier upgrades and neighbor plot visiting.
+- [x] `GP-03` `[GAMEPLAY-DEPTH]` Added ByteCenter Flash Sales (timed category & store-wide discounts synced to `StoreUI`, `PhoneAppMaps`, and `HudController`) and rotating Market Demand Multipliers (`LiveEventsService` wired into `ValuationService` and `PhoneAppMarketplace`).
+- [x] `GP-04` `[GAMEPLAY-DEPTH]` Added 4-tier Garage Progression (`GarageConfig` & `GarageUpgradeService` with runtime LEDs, Neon Studio sign, 3D Rig Showcase Pedestal, extra listing slots, and buyer offer multipliers) plus Neighbor Plot Visiting & Likes inside `PhoneAppMaps`.
+- [x] `LIVE-01` `[CORE]` Added 3 physical Global Leaderboard kiosks (`Workspace/GlobalLeaderboards`: Top Cash, Most Flips, Biggest Single Flip) backed by `GlobalLeaderboardService` (`OrderedDataStore` + Studio live-server fallback).
+- [x] `LIVE-02` `[CORE]` Added 20-minute Server-Wide Storage Auctions (`AuctionConfig`, `StorageAuctionService`, `AuctionUI`) with 60s bidding, 10s anti-snipe protection, escrow refunds, mystery multi-rig delivery, and Studio-only test trigger.
+- [x] `LIVE-03` `[UI]` Added Shopify Shop-app style native Smartphone **Store** app (`GamepassConfig`, `GamepassService`, `PhoneAppStore`) featuring 8 Gamepasses & Starter/GPU Packs (`StarterPack`, `ProGPUVaultPack`, `DoubleCash`, `MythicLuck`, `XRayScanner`, `ExpressDelivery`, `MasterHaggler`, `VIPFlipper`) + 3 repeatable Developer Products (`CashDrop_10000` `$10K Cash Stack`, `CashDrop_2500` `$2.5K Quick Cash`, `MysteryGPUCrate` with transparent 60/30/10 odds) backed by `MarketplaceService.ProcessReceipt` with deduplication + Studio-only free repeatable test buttons.
 
 ### `[POLISH]` Pre-Release QA
 - [ ] `POL-01` `[POLISH]` Multi-player playtest verifying 2+ simultaneous players across `Plot_1` & `Plot_2` (isolated `Runtime/`, owner-only prompts).
